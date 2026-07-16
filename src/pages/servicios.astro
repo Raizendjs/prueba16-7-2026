@@ -1,0 +1,206 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+// src/pages/servicios.astro
+// Página de servicios — minimalista, lista expandible.
+// Migrado a Tailwind con soporte de modo claro/oscuro (class strategy).
+// Requiere en tailwind.config: darkMode: 'class'
+
+interface Servicio {
+  numero: string;
+  titulo: string;
+  descripcion: string;
+  link: string;
+}
+
+const servicios: Servicio[] = [
+  {
+    numero: "01",
+    titulo: "Content series",
+    descripcion: "Series de contenido estratégico que conectan con tu audiencia.",
+    link: "/servicios/contentseries/",
+  },
+  {
+    numero: "02",
+    titulo: "Podcast corporativo",
+    descripcion: "Grabación, edición y publicación con identidad de marca.",
+    link: "/servicios/podcastcorporativo/",
+  },
+  {
+    numero: "03",
+    titulo: "Transmisiones y coberturas",
+    descripcion: "Marcas que respiran, no que solo aparecen.",
+    link: "/servicios/transmisionescoberturas/",
+  },
+  {
+    numero: "04",
+    titulo: "Producción audiovisual",
+    descripcion: "Marcas que respiran, no que solo aparecen.",
+    link: "/servicios/produccionaudiovisual/",
+  },
+  {
+    numero: "05",
+    titulo: "estrategia de comunicación",
+    descripcion: "Marcas que respiran, no que solo aparecen.",
+    link: "/servicios/estrategiacomunicacion/",
+  },
+  {
+    numero: "06",
+    titulo: "marketing de contenidos",
+    descripcion: "Marcas que respiran, no que solo aparecen.",
+    link: "/servicios/marketingcontenidos/",
+  },
+  {
+    numero: "07",
+    titulo: "dossiers estratégicos",
+    descripcion: "Marcas que respiran, no que solo aparecen.",
+    link: "/servicios/dossiersestrategicos/",
+  },
+  {
+    numero: "08",
+    titulo: "desarrollo de aplicaciones",
+    descripcion: "Marcas que respiran, no que solo aparecen.",
+    link: "/servicios/desarrolloaplicaciones/",
+  },
+  {
+    numero: "09",
+    titulo: "desarrollo Web ",
+    descripcion: "Marcas que respiran, no que solo aparecen.",
+    link: "/servicios/desarrolloweb/",
+  },
+  {
+    numero: "10",
+    titulo: "Posicionamiento seo",
+    descripcion: "Marcas que respiran, no que solo aparecen.",
+    link: "/servicios/posicionamientoseo/",
+  },
+
+  // Nota: tenías el ítem "03" repetido 4 veces en el original.
+  // Lo dejé solo una vez — avísame si quieres que agregue los otros
+  // como servicios distintos (04, 05, 06) en vez de duplicados.
+  // Agrega más servicios aquí — el layout escala solo.
+];
+---
+<BaseLayout title="Servicios" description="Producción, sonido y estrategia para marcas que no quieren pasar desapercibidas.">
+<section class="relative overflow-hidden bg-[#f5f4f2] dark:bg-[#0d0d0d] text-[#0d0d0d] dark:text-[#f5f4f2] px-[6vw] pt-24 pb-32 font-sans transition-colors duration-300">
+
+  <!-- Grid de fondo -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0
+      [background-image:linear-gradient(rgba(0,0,0,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.05)_1px,transparent_1px)]
+      dark:[background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)]
+      [background-size:40px_40px]
+      [mask-image:radial-gradient(circle_at_20%_10%,black,transparent_70%)]"
+  ></div>
+
+  <header class="relative max-w-[640px] mb-16">
+    <span class="mb-4 inline-block text-xs font-bold uppercase tracking-[0.12em] text-[#e8231c]">
+      Nuestros servicios
+    </span>
+    <h1 class="mb-4 font-[Anton,'Archivo_Black',sans-serif] uppercase leading-[0.95] tracking-[-0.01em] text-[clamp(2.5rem,7vw,4.5rem)]">
+      Lo que hacemos
+    </h1>
+    <p class="max-w-[480px] text-[1.05rem] leading-relaxed text-[#8a8a86] dark:text-[#9a9a96]">
+      Producción, sonido y estrategia para marcas que no quieren pasar
+      desapercibidas.
+    </p>
+  </header>
+
+  <ul role="list" class="relative m-0 list-none border-t border-black/10 dark:border-white/10 p-0">
+    {servicios.map((s) => (
+      <li class="fila group relative border-b border-black/10 dark:border-white/10">
+        <a
+          href={s.link}
+          class="fila__link relative grid grid-cols-[3rem_1fr_auto_1.5rem] items-baseline gap-6 py-7 px-2
+            text-inherit no-underline transition-[padding-left] duration-300 group-hover:pl-5"
+        >
+          <span class="font-[Anton,sans-serif] text-sm text-[#8a8a86] dark:text-[#9a9a96]">
+            {s.numero}
+          </span>
+          <span class="font-[Anton,sans-serif] uppercase tracking-[-0.01em] text-[clamp(1.4rem,3vw,2.1rem)] transition-colors duration-300 group-hover:text-[#e8231c]">
+            {s.titulo}
+          </span>
+          <span class="hidden sm:block max-w-[260px] text-sm text-[#8a8a86] dark:text-[#9a9a96]">
+            {s.descripcion}
+          </span>
+          <span
+            aria-hidden="true"
+            class="translate-x-[-8px] text-xl text-[#e8231c] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+          >
+            →
+          </span>
+        </a>
+        <span
+          aria-hidden="true"
+          class="fila__glow pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        ></span>
+      </li>
+    ))}
+  </ul>
+
+  <div class="relative mt-20 flex flex-wrap items-center justify-between gap-6">
+    <p class="m-0 text-[1.1rem] text-[#8a8a86] dark:text-[#9a9a96]">
+      ¿Tienes un proyecto en mente?
+    </p>
+    <a
+      href="/contacto"
+      class="inline-flex items-center gap-2 rounded-full bg-[#e8231c] px-7 py-3.5
+        text-xs font-bold uppercase tracking-[0.04em] text-white no-underline
+        transition-transform duration-250 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(232,35,28,0.35)]"
+    >
+      Agendar reunión
+    </a>
+  </div>
+</section>
+
+<style>
+  /* El glow con seguimiento de mouse necesita variables CSS por fila,
+     así que se queda fuera de Tailwind (no soporta radial-gradient dinámico por elemento). */
+  .fila__glow {
+    background: radial-gradient(
+      600px circle at var(--x, 50%) var(--y, 50%),
+      rgba(232, 35, 28, 0.12),
+      transparent 60%
+    );
+  }
+  :global(.dark) .fila__glow {
+    background: radial-gradient(
+      600px circle at var(--x, 50%) var(--y, 50%),
+      rgba(232, 35, 28, 0.2),
+      transparent 60%
+    );
+  }
+</style>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const filas = document.querySelectorAll<HTMLLIElement>(".fila");
+
+  filas.forEach((fila, i) => {
+    gsap.from(fila, {
+      opacity: 0,
+      y: 24,
+      duration: 0.6,
+      ease: "power2.out",
+      delay: i * 0.06,
+      scrollTrigger: {
+        trigger: fila,
+        start: "top 90%",
+      },
+    });
+
+    const link = fila.querySelector<HTMLAnchorElement>(".fila__link");
+    link?.addEventListener("mousemove", (e) => {
+      const rect = fila.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      fila.style.setProperty("--x", `${x}%`);
+      fila.style.setProperty("--y", `${y}%`);
+    });
+  });
+</script>
+</BaseLayout>

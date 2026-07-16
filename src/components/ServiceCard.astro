@@ -1,0 +1,89 @@
+---
+export interface Service {
+  eyebrow: string;
+  title: string;
+  desc: string;
+  meta: string;
+  image: string;
+  href: string; // <-- enlace a la página de detalle del servicio
+}
+
+interface Props {
+  index: number;
+  service: Service;
+}
+
+const { index, service } = Astro.props;
+const num = index.toString().padStart(2, '0');
+const href = service.href ?? '#';
+---
+
+<article class="service-card group relative overflow-hidden bg-[#0B0B0C] aspect-[3/4]">
+  <div class="card-parallax absolute -inset-x-[6%] -inset-y-[12%]">
+    <img src={service.image} alt={service.title} class="w-full h-full object-cover" loading="lazy" />
+  </div>
+  <div class="card-overlay absolute inset-0 pointer-events-none"></div>
+
+  <span class="corner-mark absolute top-4 left-4 w-7 h-7 flex items-center justify-center rounded-full border border-[#F5EFE4]/40 text-[#F5EFE4] hover:bg-red-600 text-sm font-body">+</span>
+
+  <div class="card-arrow absolute top-4 right-4 text-[#F5EFE4]">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="7" y1="17" x2="17" y2="7"></line>
+      <polyline points="7 7 17 7 17 17"></polyline>
+    </svg>
+  </div>
+
+  <div class="absolute bottom-0 left-0 right-0 p-5 md:p-6">
+    <div class="flex items-baseline gap-3 mb-2">
+      <span class="font-body text-[#f72c08] text-xs font-semibold tracking-widest">{num}</span>
+      <span class="font-body text-[#F5EFE4]/70 text-xs tracking-widest uppercase">{service.eyebrow}</span>
+    </div>
+    <h3 class="font-display text-[#F5EFE4] text-2xl md:text-[1.75rem] uppercase leading-[0.95] mb-2">{service.title}</h3>
+    <p class="font-body text-[#F5EFE4]/70 text-sm mb-3 max-w-[85%]">{service.desc}</p>
+    <span class="font-body text-[#F5EFE4]/50 text-[11px] tracking-wide uppercase block mb-4">{service.meta}</span>
+
+    
+     <a href={href}
+      class="service-link inline-flex items-center gap-2 font-body text-[#F5EFE4] text-xs md:text-sm tracking-wide uppercase border-b border-[#F5EFE4]/40 pb-1 transition-colors duration-300 hover:border-[#f72c08] hover:text-[#f72c08]"
+    >
+      Ver servicio
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="service-link-icon transition-transform duration-300">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </a>
+  </div>
+</article>
+
+<style>
+  .font-display { font-family: 'Anton', sans-serif; }
+  .font-body { font-family: 'Space Grotesk', sans-serif; }
+  .card-parallax img {
+    filter: grayscale(0.5) contrast(1.15) brightness(0.82) sepia(0.06);
+    transform: scale(1);
+    will-change: transform;
+  }
+  .card-overlay {
+    background: linear-gradient(to top, rgba(11, 11, 12, 0.96) 0%, rgba(11, 11, 12, 0.45) 48%, rgba(11, 11, 12, 0.08) 100%);
+    transition: background 0.5s ease;
+  }
+  .service-card:hover .card-overlay {
+    background: linear-gradient(to top, rgba(11, 11, 12, 0.92) 0%, rgba(11, 11, 12, 0.28) 48%, rgba(11, 11, 12, 0.02) 100%);
+  }
+  .corner-mark { transition: transform 0.4s ease, background 0.4s ease, color 0.4s ease; }
+  .service-card:hover .corner-mark {
+    transform: rotate(45deg);
+    background: #fa0f07;
+    color: #0B0B0C;
+  }
+  .card-arrow { opacity: 0; transition: transform 0.4s ease, opacity 0.4s ease; }
+  .service-card:hover .card-arrow { transform: translate(4px, -4px); opacity: 1; }
+
+  .service-link {
+    position: relative;
+    z-index: 10; /* para que quede clickeable por encima del overlay */
+  }
+  .service-card:hover .service-link-icon {
+    transform: translateX(3px);
+  }
+</style>

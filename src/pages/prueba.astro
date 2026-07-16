@@ -1,0 +1,267 @@
+---
+// src/pages/content-series.astro
+//
+// Página interna de servicio: Content Series.
+// Template para las demás páginas de servicio: duplica este archivo,
+// cambia `service` y `otherServices`, y mantén el mismo <BaseLayout>.
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const service = {
+  eyebrow: "Servicios · 01",
+  title: "Content Series",
+  subtitle:
+    "Series de contenido estratégico que convierten espectadores en audiencia recurrente.",
+  stats: [
+    { value: "8–12", label: "Episodios por temporada" },
+    { value: "3+", label: "Plataformas simultáneas" },
+    { value: "4–6", label: "Semanas de producción" },
+  ],
+  includes: [
+    {
+      n: "01",
+      title: "Guion y narrativa",
+      desc: "Estructura de temporada, arcos temáticos y guion por episodio, pensados para que cada entrega conecte con la siguiente.",
+    },
+    {
+      n: "02",
+      title: "Producción multi-formato",
+      desc: "Grabación planificada desde el inicio para vertical, horizontal y en vivo, sin retrabajo entre plataformas.",
+    },
+    {
+      n: "03",
+      title: "Edición e identidad visual",
+      desc: "Motion graphics, lower thirds y color grading consistentes con tu marca en cada episodio.",
+    },
+    {
+      n: "04",
+      title: "Calendario de publicación",
+      desc: "Distribución programada en cada canal, con cadencia definida y sin huecos entre episodios.",
+    },
+  ],
+  process: [
+    { n: "01", title: "Descubrimiento", desc: "Definimos audiencia, objetivo y ángulo narrativo de la serie." },
+    { n: "02", title: "Guion", desc: "Escribimos la estructura de temporada y el guion de cada episodio." },
+    { n: "03", title: "Producción", desc: "Grabamos y editamos con identidad visual consistente." },
+    { n: "04", title: "Distribución", desc: "Publicamos según calendario en cada plataforma." },
+  ],
+  formats: ["YouTube", "Instagram", "TikTok", "Spotify", "LinkedIn", "Podcast privado"],
+};
+
+const otherServices = [
+  { n: "02", title: "Podcast Corporativo", href: "/servicios/podcast-corporativo" },
+  { n: "03", title: "Transmisiones y Coberturas", href: "/servicios/transmisiones-y-coberturas" },
+  { n: "04", title: "Producción Audiovisual", href: "/servicios/produccion-audiovisual" },
+  { n: "05", title: "Estrategia de Comunicación", href: "/servicios/estrategia-de-comunicacion" },
+  { n: "06", title: "Marketing de Contenidos", href: "/servicios/marketing-de-contenidos" },
+  { n: "07", title: "Dossiers Estratégicos", href: "/servicios/dossiers-estrategicos" },
+  { n: "08", title: "Desarrollo de Aplicaciones", href: "/servicios/desarrollo-de-aplicaciones" },
+  { n: "09", title: "Posicionamiento SEO", href: "/servicios/posicionamiento-seo" },
+];
+---
+
+<BaseLayout
+  title="Content Series — Forever Studio"
+  description="Series de contenido estratégico que convierten espectadores en audiencia recurrente."
+>
+  <!-- BACK LINK -->
+  
+  <br><br><br><br>
+
+<section class="w-full px-5 h-auto justify-center items-center flex flex-col">
+<div class="md:w-10/12  w-full h-auto">
+
+
+  <div class="flex flex-col  items-center justify-center gap-8 md:flex-row md:items-end">
+    <div class="w-full  md:w-5/12 h-auto flex flex-col justify-center items-center md:items-start">
+
+
+     
+      <div class="flex  justify-baseline items-center space-x-2 text-sm text-gray-500 font-medium">
+        <button type="button" aria-label="Home">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 7.609c.352 0 .69.122.96.343l.111.1 6.25 6.25v.001a1.5 1.5 0 0 1 .445 1.071v7.5a.89.89 0 0 1-.891.891H9.125a.89.89 0 0 1-.89-.89v-7.5l.006-.149a1.5 1.5 0 0 1 .337-.813l.1-.11 6.25-6.25c.285-.285.67-.444 1.072-.444Zm5.984 7.876L16 9.5l-5.984 5.985v6.499h11.968z" fill="#475569" stroke="#475569" stroke-width=".094"/>
+            </svg>
+        </button>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.784 15.68 11.46 4.13h1.75L8.534 15.68z" fill="#CBD5E1"/>
+        </svg>
+        <a href="#">Servicios </a>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.784 15.68 11.46 4.13h1.75L8.534 15.68z" fill="#CBD5E1"/>
+        </svg>
+        
+        <a href="#" class="text-red-500">Ruta</a>
+    </div>
+
+
+
+      
+      <h1 class="font-display mt-3 md:text-5xl text-4xl  uppercase leading-none sm:text-7xl">
+        Content Series
+
+      </h1>
+     
+      <div class="flex flex-col items-center justify-center">
+        <p class="mt-5 max-w-xl text-center md:text-start text-black/60 dark:text-white/60 text-sm sm:text-base">
+          Series de contenido estratégico que convierten espectadores en audiencia recurrente.
+        </p>
+      </div>
+
+      <br><br>
+
+
+
+      <a
+      href="#contacto"
+      class="inline-flex bg-red-800 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+    >
+      Agendar reunión
+    </a>
+    </div>
+
+
+    <div class="rounded-xl shadow-2xl md:w-4/12 w-full h-auto">
+      
+      
+      <img class=" w-full h-auto  rounded-3xl" src="https://i.pinimg.com/736x/9d/6c/cf/9d6ccf9d52f7c6163995c66ec5d46791.jpg" alt="hero image">
+  
+  </div>
+    
+  </div>
+
+</div>
+
+
+</section>
+
+
+<br><br>
+
+
+
+<section class="w-full h-auto bg-stone-100 dark:bg-stone-900 py-5 items-center justify-center flex " >
+  
+  <div class="w-8/12 h-auto">
+    
+    <p class="text-sm font-medium tracking-wide text-[var(--accent)]">Qué incluye</p>
+    <h2 class="font-display mt-2 text-3xl uppercase sm:text-4xl">Cada temporada, de punta a punta</h2>
+  
+    <div class="mt-8 divide-y divide-black/10 border-t border-black/10 dark:divide-white/10 dark:border-white/10">
+      
+          <div class="group grid grid-cols-[3rem_1fr] gap-4 py-6 sm:grid-cols-[3rem_16rem_1fr] sm:gap-8">
+            <span class="text-sm text-black/40 dark:text-white/40">01</span>
+            <h3 class="font-display text-xl uppercase leading-tight sm:text-2xl">Guion y narrativa</h3>
+            <p class="col-span-2 sm:col-span-1 mt-1 sm:mt-0 text-sm text-black/60 dark:text-white/60 sm:max-w-md">Estructura de temporada, arcos temáticos y guion por episodio, pensados para que cada entrega conecte con la siguiente.</p>
+          </div>
+  
+  
+          <div class="group grid grid-cols-[3rem_1fr] gap-4 py-6 sm:grid-cols-[3rem_16rem_1fr] sm:gap-8">
+            <span class="text-sm text-black/40 dark:text-white/40">02</span>
+            <h3 class="font-display text-xl uppercase leading-tight sm:text-2xl">Producción multi-formato</h3>
+            <p class="col-span-2 sm:col-span-1 mt-1 sm:mt-0 text-sm text-black/60 dark:text-white/60 sm:max-w-md">Grabación planificada desde el inicio para vertical, horizontal y en vivo, sin retrabajo entre plataformas.</p>
+          </div>
+        
+  
+  
+          <div class="group grid grid-cols-[3rem_1fr] gap-4 py-6 sm:grid-cols-[3rem_16rem_1fr] sm:gap-8">
+            <span class="text-sm text-black/40 dark:text-white/40">03</span>
+            <h3 class="font-display text-xl uppercase leading-tight sm:text-2xl">Edición e identidad visual</h3>
+            <p class="col-span-2 sm:col-span-1 mt-1 sm:mt-0 text-sm text-black/60 dark:text-white/60 sm:max-w-md">Motion graphics, lower thirds y color grading consistentes con tu marca en cada episodio.</p>
+          </div>
+        
+  
+  
+          <div class="group grid grid-cols-[3rem_1fr] gap-4 py-6 sm:grid-cols-[3rem_16rem_1fr] sm:gap-8">
+            <span class="text-sm text-black/40 dark:text-white/40">04</span>
+            <h3 class="font-display text-xl uppercase leading-tight sm:text-2xl">Calendario de publicación</h3>
+            <p class="col-span-2 sm:col-span-1 mt-1 sm:mt-0 text-sm text-black/60 dark:text-white/60 sm:max-w-md">Distribución programada en cada canal, con cadencia definida y sin huecos entre episodios.</p>
+          </div>
+        
+        
+    </div>
+  
+  
+  </div>
+  
+  </section>
+
+
+
+<br><br>
+
+<section class="w-full h-auto items-center justify-center flex " >  
+
+
+<div class="w-8/12 h-auto">
+
+  <p class="text-sm font-medium tracking-wide text-[var(--accent)]">Proceso</p>
+  <h2 class="font-display mt-2 text-3xl uppercase sm:text-4xl">Cómo lo hacemos</h2>
+<br>
+
+  <ul class="flex md:flex-row flex-col gap-8 md:gap-0 md:divide-x md:divide-black/10 dark:md:divide-white/10"> 
+    
+    <li class="relative pl-6">
+          <span class="absolute left-0 top-1 h-full w-px bg-black/10 dark:bg-white/10" aria-hidden="true" />
+          <span class="font-display text-[var(--accent)]">01</span>
+          <h3 class="font-display mt-2 text-lg uppercase">Descubrimiento</h3>
+          <p class="mt-2 text-sm text-black/60 dark:text-white/60">Definimos audiencia, objetivo y ángulo narrativo de la serie.</p>
+        </li>
+
+        <li class="relative pl-6">
+          <span class="absolute left-0 top-1 h-full w-px bg-black/10 dark:bg-white/10" aria-hidden="true" />
+          <span class="font-display text-[var(--accent)]">02</span>
+          <h3 class="font-display mt-2 text-lg uppercase">Guion</h3>
+          <p class="mt-2 text-sm text-black/60 dark:text-white/60">Escribimos la estructura de temporada y el guion de cada episodio.</p>
+        </li>
+
+
+        <li class="relative pl-6">
+          <span class="absolute left-0 top-1 h-full w-px bg-black/10 dark:bg-white/10" aria-hidden="true" />
+          <span class="font-display text-[var(--accent)]">03</span>
+          <h3 class="font-display mt-2 text-lg uppercase">Producción</h3>
+          <p class="mt-2 text-sm text-black/60 dark:text-white/60">Grabamos y editamos con identidad visual consistente.</p>
+        </li>
+
+        <li class="relative pl-6">
+          <span class="absolute left-0 top-1 h-full w-px bg-black/10 dark:bg-white/10" aria-hidden="true" />
+          <span class="font-display text-[var(--accent)]">04</span>
+          <h3 class="font-display mt-2 text-lg uppercase">Distribución</h3>
+          <p class="mt-2 text-sm text-black/60 dark:text-white/60">Publicamos según calendario en cada plataforma.</p>
+        </li>
+      
+      </ul>
+  
+</div>
+</section>
+
+<br><br><br>
+
+<section
+  class="w-full bg-red-800 flex flex-col md:flex-row items-center justify-between gap-6 px-6 py-8"
+>
+  <!-- Texto -->
+  <div class="w-full md:w-7/12 text-center md:text-left">
+    <h2 class="font-display text-2xl sm:text-3xl uppercase text-white">
+      ¿Tienes una serie en mente?
+    </h2>
+
+    <p class="mt-2 text-sm text-white">
+      Cuéntanos de qué se trata y armamos la propuesta de temporada.
+    </p>
+  </div>
+
+  <!-- Botón -->
+  <div class="w-full md:w-auto flex justify-center md:justify-end">
+    <a
+      href="mailto:hola@forever-studio.com"
+      class="inline-flex items-center justify-center rounded-full bg-black px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+    >
+      Agendar reunión
+    </a>
+  </div>
+</section>
+
+ 
+  
+</BaseLayout>

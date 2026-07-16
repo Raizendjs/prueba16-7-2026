@@ -1,0 +1,287 @@
+---
+// src/pages/contacto.astro
+//
+// Página de Contacto — diseño propio para el "job" de un contacto:
+// mostrar disponibilidad, dar los canales directos y bajar la fricción
+// del formulario a lo mínimo. Usa la misma tipografía (font-display) y
+// el mismo acento (var(--accent)) que el resto del sitio, pero con una
+// estructura propia: panel "al aire" + formulario, y un FAQ de contacto
+// en vez de repetir el bloque de "proceso" de las páginas de servicio.
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const status = "Disponibles ahora · respondemos en menos de 24h";
+
+const contactRows = [
+  { label: "Email", value: "hola@forever-studio.com", href: "mailto:hola@forever-studio.com" },
+  { label: "Teléfono", value: "+593 99 000 0000", href: "tel:+593990000000" },
+  { label: "WhatsApp", value: "Escribinos directo", href: "https://wa.me/593990000000" },
+  { label: "Ubicación", value: "Samborondón, Guayas, EC", href: "#" },
+];
+
+const socials = [
+  { label: "Instagram", href: "#" },
+  { label: "YouTube", href: "#" },
+  { label: "LinkedIn", href: "#" },
+];
+
+const services = [
+  "Content Series",
+  "Podcast Corporativo",
+  "Transmisiones y Coberturas",
+  "Producción Audiovisual",
+  "Estrategia de Comunicación",
+  "Marketing de Contenidos",
+  "Dossiers Estratégicos",
+  "Desarrollo de Aplicaciones",
+  "Posicionamiento SEO",
+  "Todavía no lo sé",
+];
+
+const budgets = [
+  "Menos de $1,000",
+  "$1,000 – $3,000",
+  "$3,000 – $8,000",
+  "Más de $8,000",
+  "Prefiero conversarlo",
+];
+
+const faqs = [
+  {
+    q: "¿Cuánto tarda un proyecto típico?",
+    a: "Depende del servicio: una serie de contenido toma entre 4 y 6 semanas de producción; una pieza puntual, entre 1 y 2. En la propuesta te damos un cronograma exacto, no un estimado genérico.",
+  },
+  {
+    q: "¿Trabajan con presupuestos ajustados?",
+    a: "Sí. Contanos tu rango real en el formulario y ajustamos alcance y formato para que el proyecto tenga sentido de los dos lados, sin bajar la calidad.",
+  },
+  {
+    q: "¿Hacen proyectos remotos o fuera de Ecuador?",
+    a: "Sí. Coordinamos producción remota con equipos locales cuando aplica, y viajamos cuando el proyecto lo requiere.",
+  },
+  {
+    q: "¿Necesito tener guion o idea ya definida?",
+    a: "No. Podés llegar con una idea suelta o incluso solo un objetivo de negocio: la fase de descubrimiento existe justamente para darle forma.",
+  },
+];
+---
+
+<BaseLayout
+  title="Contacto — Forever Studio"
+  description="Escribinos y te respondemos en menos de 24 horas. Contanos tu proyecto, presupuesto y plazo."
+>
+
+  <!-- PANEL "AL AIRE" + FORMULARIO -->
+  <section class="w-full flex flex-col md:flex-row">
+
+    <!-- Panel izquierdo: identidad + contacto directo -->
+    <div class="w-full md:w-5/12 bg-stone-50 dark:bg-stone-800 text-black px-6 sm:px-10 md:px-14 py-14 md:py-20 flex flex-col justify-between gap-16">
+
+      <div>
+        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-white/40">
+          <button type="button" aria-label="Home" class="text-black hover:text-white transition-colors">
+            <svg width="18" height="18" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 7.609c.352 0 .69.122.96.343l.111.1 6.25 6.25v.001a1.5 1.5 0 0 1 .445 1.071v7.5a.89.89 0 0 1-.891.891H9.125a.89.89 0 0 1-.89-.89v-7.5l.006-.149a1.5 1.5 0 0 1 .337-.813l.1-.11 6.25-6.25c.285-.285.67-.444 1.072-.444Zm5.984 7.876L16 9.5l-5.984 5.985v6.499h11.968z" fill="currentColor" stroke="currentColor" stroke-width=".094"/>
+            </svg>
+          </button>
+          <span class="text-black" >/</span>
+          <span class="text-black">Contacto</span>
+        </div>
+
+        <div class="mt-8 inline-flex items-center gap-2 rounded-full border px-3 py-1.5">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]"></span>
+          </span>
+          <span class="font-mono text-[11px] uppercase tracking-widest dark:text-white text-black">{status}</span>
+        </div>
+
+        <h1 class="font-display mt-6 text-4xl dark:text-white sm:text-5xl uppercase leading-[0.95]">
+          Antes de la<br />primera toma,<br />hablemos.
+        </h1>
+
+        <p class="mt-6 max-w-sm text-sm sm:text-base dark:text-white text-black">
+          Cinco minutos de contexto y te devolvemos una propuesta clara: alcance, tiempos y presupuesto. Sin cuestionarios eternos.
+        </p>
+      </div>
+
+      <div>
+        <div class="border-t border-white/10">
+          {contactRows.map((row) => (
+            <a
+              href={row.href}
+              class="group flex items-baseline gap-4 sm:gap-6 py-4 border-b border-stone-200  dark:border-stone-700"
+            >
+              <span class="font-mono text-[11px] uppercase tracking-widest dark:text-white text-black w-20 sm:w-24 shrink-0">
+                {row.label}
+              </span>
+              <span class="text-sm sm:text-base text-black dark:text-white group-hover:text-[var(--accent)] transition-colors">
+                {row.value}
+              </span>
+            </a>
+          ))}
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          {socials.map((s) => (
+            <a
+              href={s.href}
+              class="font-mono text-[11px] uppercase tracking-widest  text-black dark:text-white hover:text-[var(--accent)] transition-colors"
+            >
+              {s.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel derecho: formulario -->
+    <div class="w-full md:w-7/12 bg-white dark:bg-stone-900 px-6 sm:px-10 md:px-16 py-14 md:py-20 flex items-center">
+      <form class="w-full max-w-xl" method="POST" action="#">
+        <!--
+          Formulario listo a nivel visual. Para que envíe datos reales,
+          conectá `action` a tu endpoint (Astro API route en /api/contacto,
+          o un servicio como Formspree / Netlify Forms).
+        -->
+
+        <p class="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">Formulario</p>
+        <h2 class="font-display mt-2 text-2xl sm:text-3xl uppercase leading-tight">
+          Contanos qué necesitás
+        </h2>
+
+        <div class="mt-8 flex flex-col gap-5">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="flex flex-col gap-1.5">
+              <label for="nombre" class="text-sm font-medium">Nombre completo</label>
+              <input
+                id="nombre" name="nombre" type="text" required
+                placeholder="Tu nombre"
+                class="rounded-lg border border-black/10 dark:border-white/15 bg-transparent px-4 py-3 text-sm outline-none focus:border-[var(--accent)] transition-colors"
+              />
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="email" class="text-sm font-medium">Email</label>
+              <input
+                id="email" name="email" type="email" required
+                placeholder="tu@empresa.com"
+                class="rounded-lg border border-black/10 dark:border-white/15 bg-transparent px-4 py-3 text-sm outline-none focus:border-[var(--accent)] transition-colors"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="empresa" class="text-sm font-medium">
+              Empresa <span class="text-black/40 dark:text-white/40 font-normal">(opcional)</span>
+            </label>
+            <input
+              id="empresa" name="empresa" type="text"
+              placeholder="Nombre de tu empresa"
+              class="rounded-lg border border-black/10 dark:border-white/15 bg-transparent px-4 py-3 text-sm outline-none focus:border-[var(--accent)] transition-colors"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="flex flex-col gap-1.5">
+              <label for="servicio" class="text-sm font-medium">Servicio de interés</label>
+              <select
+                id="servicio" name="servicio"
+                class="rounded-lg border border-black/10 dark:border-white/15 bg-transparent px-4 py-3 text-sm outline-none focus:border-[var(--accent)] transition-colors"
+              >
+                {services.map((s) => <option value={s}>{s}</option>)}
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="presupuesto" class="text-sm font-medium">Presupuesto estimado</label>
+              <select
+                id="presupuesto" name="presupuesto"
+                class="rounded-lg border border-black/10 dark:border-white/15 bg-transparent px-4 py-3 text-sm outline-none focus:border-[var(--accent)] transition-colors"
+              >
+                {budgets.map((b) => <option value={b}>{b}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="mensaje" class="text-sm font-medium">Mensaje</label>
+            <textarea
+              id="mensaje" name="mensaje" required rows="4"
+              placeholder="Contanos el objetivo, el formato y el plazo que tenés en mente."
+              class="rounded-lg border border-black/10 dark:border-white/15 bg-transparent px-4 py-3 text-sm outline-none focus:border-[var(--accent)] transition-colors resize-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="mt-1 inline-flex w-full bg-red-700 sm:w-auto shrink-0 items-center justify-center rounded-full bg-[var(--accent)] px-8 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          >
+            Enviar mensaje
+          </button>
+
+          <p class="font-mono text-[11px] uppercase tracking-wide text-black/40 dark:text-white/40">
+            Al enviar aceptás que te contactemos por email o teléfono.
+          </p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ DE CONTACTO -->
+  <section class="w-full px-6 py-20 sm:py-24 flex justify-center">
+    <div class="w-full md:w-8/12">
+
+      <p class="text-sm font-medium tracking-wide text-[var(--accent)]">Antes de escribirnos</p>
+      <h2 class="font-display mt-2 text-3xl uppercase sm:text-4xl">Dudas comunes</h2>
+
+      <div class="mt-8 border-t border-black/10 dark:border-white/10">
+        {faqs.map((item) => (
+          <details class="group border-b border-black/10 dark:border-white/10 py-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none">
+              <span class="font-display uppercase text-base sm:text-lg leading-snug">{item.q}</span>
+              <span class="shrink-0 text-xl leading-none text-[var(--accent)] transition-transform duration-200 group-open:rotate-45">
+                +
+              </span>
+            </summary>
+            <p class="mt-3 max-w-2xl text-sm text-black/60 dark:text-white/60">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BARRA FINAL: alternativa directa -->
+  <section class="w-full bg-red-800">
+    <div class="relative mx-auto max-w-7xl px-6 py-8">
+  
+      <!-- Texto centrado -->
+      <div class="text-center">
+        <h2 class="text-3xl font-extrabold uppercase text-white">
+          ¿PREFERÍS COORDINAR DIRECTO POR WHATSAPP?
+        </h2>
+  
+        <p class="mt-2 text-white/80">
+          Escríbenos y recibe asesoría personalizada para tu proyecto.
+        </p>
+      </div>
+  
+      <!-- Botón -->
+      <a
+        href="https://wa.me/593990000000"
+        class="absolute right-6 top-1/2 hidden -translate-y-1/2 rounded-full bg-black px-8 py-3 text-sm font-semibold text-white transition hover:scale-105 md:inline-flex"
+      >
+        Escribir por WhatsApp
+      </a>
+  
+      <!-- Botón móvil -->
+      <div class="mt-6 flex justify-center md:hidden">
+        <a
+          href="https://wa.me/593990000000"
+          class="rounded-full bg-black px-8 py-3 text-sm font-semibold text-white"
+        >
+          Escribir por WhatsApp
+        </a>
+      </div>
+  
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+const { descripcion, text1,text2,text3, text4, desc1, desc2, desc3, desc4,  } = Astro.props;
+---
+
+<br><br>
+
+<section class="w-full h-auto items-center justify-center flex " >  
+
+
+<div class="w-8/12 h-auto">
+
+  <p class="text-sm font-medium tracking-wide text-[var(--accent)]">Proceso</p>
+  <h2 class="font-display mt-2 text-3xl uppercase sm:text-4xl">{descripcion}</h2>
+<br>
+
+  <ul class="flex md:flex-row flex-col gap-8 md:gap-0 md:divide-x md:divide-black/10 dark:md:divide-white/10"> 
+    
+    <li class="relative pl-6">
+          <span class="absolute left-0 top-1 h-full w-px bg-black/10 dark:bg-white/10" aria-hidden="true" />
+          <span class="font-display text-[var(--accent)]">01</span>
+          <h3 class="font-display mt-2 text-lg uppercase">{text1}</h3>
+          <p class="mt-2 text-sm text-black/60 dark:text-white/60">{desc1}</p>
+        </li>
+
+        <li class="relative pl-6">
+          <span class="absolute left-0 top-1 h-full w-px bg-black/10 dark:bg-white/10" aria-hidden="true" />
+          <span class="font-display text-[var(--accent)]">02</span>
+          <h3 class="font-display mt-2 text-lg uppercase">{text2}</h3>
+          <p class="mt-2 text-sm text-black/60 dark:text-white/60">{desc2}</p>
+        </li>
+
+
+        <li class="relative pl-6">
+          <span class="absolute left-0 top-1 h-full w-px bg-black/10 dark:bg-white/10" aria-hidden="true" />
+          <span class="font-display text-[var(--accent)]">03</span>
+          <h3 class="font-display mt-2 text-lg uppercase">{text3}</h3>
+          <p class="mt-2 text-sm text-black/60 dark:text-white/60">{desc3}</p>
+        </li>
+
+        <li class="relative pl-6">
+          <span class="absolute left-0 top-1 h-full w-px bg-black/10 dark:bg-white/10" aria-hidden="true" />
+          <span class="font-display text-[var(--accent)]">04</span>
+          <h3 class="font-display mt-2 text-lg uppercase">{text4}</h3>
+          <p class="mt-2 text-sm text-black/60 dark:text-white/60">{desc4}</p>
+        </li>
+      
+      </ul>
+  
+</div>
+</section>

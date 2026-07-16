@@ -1,0 +1,53 @@
+---
+const { descripcion, text1, text2, text3, text4, descripcion1,descripcion2,descripcion3,descripcion4, } = Astro.props;
+---
+
+
+
+<br><br>
+
+
+
+<section class="w-full h-auto bg-stone-100 dark:bg-stone-900 py-5 items-center justify-center flex " >
+  
+  <div class="w-8/12 h-auto">
+    
+    <p class="text-sm font-medium tracking-wide text-[var(--accent)]">Qué incluye</p>
+    <h2 class="font-display mt-2 text-3xl uppercase sm:text-4xl">{descripcion}</h2>
+  
+    <div class="mt-8 divide-y divide-black/10 border-t border-black/10 dark:divide-white/10 dark:border-white/10">
+      
+          <div class="group grid grid-cols-[3rem_1fr] gap-4 py-6 sm:grid-cols-[3rem_16rem_1fr] sm:gap-8">
+            <span class="text-sm text-black/40 dark:text-white/40">01</span>
+            <h3 class="font-display text-xl uppercase leading-tight sm:text-2xl">{text1}</h3>
+            <p class="col-span-2 sm:col-span-1 mt-1 sm:mt-0 text-sm text-black/60 dark:text-white/60 sm:max-w-md">{descripcion1}</p>
+          </div>
+  
+  
+          <div class="group grid grid-cols-[3rem_1fr] gap-4 py-6 sm:grid-cols-[3rem_16rem_1fr] sm:gap-8">
+            <span class="text-sm text-black/40 dark:text-white/40">02</span>
+            <h3 class="font-display text-xl uppercase leading-tight sm:text-2xl">{text2}</h3>
+            <p class="col-span-2 sm:col-span-1 mt-1 sm:mt-0 text-sm text-black/60 dark:text-white/60 sm:max-w-md">{descripcion2}</div>
+        
+  
+  
+          <div class="group grid grid-cols-[3rem_1fr] gap-4 py-6 sm:grid-cols-[3rem_16rem_1fr] sm:gap-8">
+            <span class="text-sm text-black/40 dark:text-white/40">03</span>
+            <h3 class="font-display text-xl uppercase leading-tight sm:text-2xl">{text3}</h3>
+            <p class="col-span-2 sm:col-span-1 mt-1 sm:mt-0 text-sm text-black/60 dark:text-white/60 sm:max-w-md">{descripcion3}</div>
+        
+  
+  
+          <div class="group grid grid-cols-[3rem_1fr] gap-4 py-6 sm:grid-cols-[3rem_16rem_1fr] sm:gap-8">
+            <span class="text-sm text-black/40 dark:text-white/40">04</span>
+            <h3 class="font-display text-xl uppercase leading-tight sm:text-2xl">{text4}</h3>
+            <p class="col-span-2 sm:col-span-1 mt-1 sm:mt-0 text-sm text-black/60 dark:text-white/60 sm:max-w-md">{descripcion4}</p>
+          </div>
+        
+        
+    </div>
+  
+  
+  </div>
+  
+  </section>

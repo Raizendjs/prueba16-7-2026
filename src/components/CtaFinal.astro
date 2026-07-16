@@ -1,0 +1,36 @@
+---
+const { text,descripcion  } = Astro.props;
+---
+
+<br><br><br>
+
+
+
+<section class="w-full bg-red-800 py-8">
+  <div class="max-w-7xl mx-auto px-0">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+      
+      <!-- Texto -->
+      <div class="w-full md:max-w-xl text-center md:text-left">
+        <h2 class="font-display text-2xl sm:text-3xl uppercase text-white">
+          {text}
+        </h2>
+
+        <p class="mt-2 text-sm text-white">
+          {descripcion}
+        </p>
+      </div>
+
+      <!-- Botón -->
+      <div class="flex justify-center md:justify-end">
+        <a
+          href="mailto:hola@forever-studio.com"
+          class="inline-flex items-center justify-center rounded-full bg-black px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5"
+        >
+          Agendar reunión
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>

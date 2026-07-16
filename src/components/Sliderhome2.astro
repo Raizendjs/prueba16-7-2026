@@ -1,0 +1,255 @@
+---
+const slides = [
+  {
+    title: "Content Series",
+    description: "Creamos series narrativas multiplataforma diseñadas para convertir temas complejos en historias relevantes para tu audiencia.",
+    image: "https://images.pexels.com/photos/17610756/pexels-photo-17610756/free-photo-of-hombre-tecnologia-rodaje-filmacion.jpeg?w=1260&h=750&dpr=1",
+    link: "https://www.foreverstudio.ec/servicios"
+  },
+  {
+    title: "Podcast Corporativo",
+    description: "Diseñamos podcasts corporativos con enfoque periodístico y narrativa profesional para conectar con audiencias.",
+    image: "https://images.pexels.com/photos/7586689/pexels-photo-7586689.jpeg?w=1260&h=750&dpr=1",
+    link: "https://www.foreverstudio.ec/servicios"
+  },
+  {
+    title: "Transmisiones y Coberturas",
+    description: "Realizamos coberturas profesionales de eventos corporativos, ruedas de prensa, lanzamientos, foros, conferencias y actividades institucionales.",
+    image: "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    link: "https://www.foreverstudio.ec/servicios"
+  },
+  {
+    title: "Dossiers Estratégicos",
+    description: "Creamos reportes, investigaciones y contenidos editoriales que permiten presentar datos, resultados e iniciativas de forma clara, profesional y persuasiva.",
+    image: "https://i.pinimg.com/736x/24/96/a1/2496a1242af847f3d397ea96b157ddc8.jpg",
+    link: "https://www.foreverstudio.ec/servicios"
+  },
+  {
+    title: "Producción Audiovisual",
+    description: "Producimos videos corporativos, documentales, entrevistas, cápsulas informativas y piezas promocionales diseñadas para transmitir mensajes con claridad y profesionalismo.",
+    image: "https://i.pinimg.com/736x/dc/e9/a7/dce9a75667b374cabb519511a42128e8.jpg",
+    link: "https://www.foreverstudio.ec/servicios"
+  },
+  {
+    title: "Estrategia de Comunicación",
+    description: "Analizamos la situación actual de tu organización y diseñamos un plan integral de comunicación alineado con tus objetivos comerciales, institucionales y reputacionales.",
+    image: "https://i.pinimg.com/736x/e1/d6/10/e1d610fabb99482c968505844235566e.jpg",
+    link: "https://www.foreverstudio.ec/servicios"
+  },
+  {
+    title: "Desarrollo Web",
+    description: "Diseñamos y desarrollamos sitios web modernos, rápidos y optimizados para transmitir credibilidad, generar confianza y convertir visitas en clientes potenciales.",
+    image: "https://i.pinimg.com/736x/ee/79/de/ee79def0d8c57ffb0dc8a05b4e395bda.jpg",
+    link: "https://www.foreverstudio.ec/servicios"
+  },
+  {
+    title: "Desarrollo de Aplicaciones",
+    description: "Desarrollamos aplicaciones web y plataformas digitales adaptadas a las necesidades específicas de cada organización.",
+    image: "https://i.pinimg.com/736x/e6/79/66/e67966c97a0d3386e8c40f50a6b43a0f.jpg",
+    link: "https://www.foreverstudio.ec/servicios"
+  },
+  {
+    title: "Posicionamiento SEO",
+    description: "Desarrollamos estrategias SEO orientadas a incrementar la visibilidad de tu marca en Google y otros motores de búsqueda.",
+    image: "https://i.pinimg.com/736x/01/39/d3/0139d3684e4870c3b704bd5a2f44cb69.jpg",
+    link: "https://www.foreverstudio.ec/servicios"
+  },
+  {
+    title: "Marketing de Contenidos",
+    description: "Creamos estrategias de contenido que permiten construir autoridad, mejorar el posicionamiento digital y fortalecer la relación con la audiencia.",
+    image: "https://i.pinimg.com/736x/6e/88/83/6e88831da28e75113c473235af999398.jpg",
+    link: "https://www.foreverstudio.ec/servicios"
+  },
+];
+---
+
+<section class="slider-container relative w-full -mt-20 pb-12 bg-gradient-to-r from-slate-50 to-blue-50 dark:from-[#001e38] dark:to-[#001e55] transition-colors duration-500">
+  <div class="slider-header px-5 pt-8 pb-3 md:px-20 md:pt-10 md:pb-4">
+    <span class="label text-sm font-semibold uppercase tracking-[0.08em] text-blue-600 dark:text-blue-400">
+      Nuestros servicios
+    </span>
+    <h2 class="heading mt-2.5 font-bold leading-[1.15] text-slate-900 dark:text-white text-[clamp(1.75rem,4vw,3.5rem)]">
+      Soluciones a la medida de tu Marca
+    </h2>
+  </div>
+
+  <div class="slider-wrapper relative flex items-center">
+    <button
+      class="nav-btn prev hidden md:flex absolute left-4 top-1/2 z-10 h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-lg shadow-black/20 backdrop-blur transition-all duration-200 hover:scale-105 hover:bg-blue-500 hover:text-white dark:bg-slate-900/80 dark:text-slate-100 dark:shadow-black/50"
+      aria-label="Anterior"
+    >
+      &#8592;
+    </button>
+
+    <div
+      class="slider flex flex-1 gap-3.5 overflow-x-auto scroll-smooth px-5 py-7 md:px-20 md:py-8"
+      id="slider"
+    >
+      {slides.map((slide, index) => (
+        <article
+          class={`card group relative shrink-0 cursor-pointer overflow-hidden rounded-2xl shadow-xl shadow-black/20 transition-[min-width,transform] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-1 dark:shadow-black/50
+            h-[380px] md:h-[460px]
+            min-w-[200px] md:min-w-[320px]
+            group-[.active]:min-w-[290px] md:group-[.active]:min-w-[600px]
+            ${index === 0 ? "active" : ""}`}
+          data-index={index}
+        >
+          <div
+            class="card-media absolute inset-0 bg-cover bg-center will-change-transform"
+            style={`background-image: url(${slide.image})`}
+          ></div>
+
+          <div class="overlay absolute inset-0 flex items-end bg-gradient-to-t from-black/90 via-black/40 to-black/5">
+            <div class="content w-full border-t-2 border-slate-200 bg-white p-4 transition-[padding] duration-300 group-[.active]:p-6 dark:border-slate-700 dark:bg-slate-900">
+              <h3 class="truncate text-[0.78rem] font-bold uppercase tracking-[0.05em] text-slate-900 transition-[font-size] duration-300 group-[.active]:mb-2 group-[.active]:whitespace-normal group-[.active]:overflow-visible group-[.active]:text-[1.2rem] dark:text-slate-50">
+                {slide.title}
+              </h3>
+              <p class="line-clamp-2 text-[0.75rem] leading-relaxed text-slate-500 opacity-80 transition-all duration-300 group-[.active]:line-clamp-none group-[.active]:text-[0.9rem] group-[.active]:opacity-100 dark:text-slate-400">
+                {slide.description}
+              </p>
+              <a
+                href={slide.link}
+                class="ver-mas mt-0 inline-block max-h-0 overflow-hidden text-[0.85rem] font-semibold text-blue-600 opacity-0 transition-all duration-300 group-[.active]:mt-3 group-[.active]:max-h-10 group-[.active]:opacity-100 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+              >
+                Ver más →
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <button
+      class="nav-btn next hidden md:flex absolute right-4 top-1/2 z-10 h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-lg shadow-black/20 backdrop-blur transition-all duration-200 hover:scale-105 hover:bg-blue-500 hover:text-white dark:bg-slate-900/80 dark:text-slate-100 dark:shadow-black/50"
+      aria-label="Siguiente"
+    >
+      &#8594;
+    </button>
+  </div>
+</section>
+
+<script>
+  // ⚠️ SCRIPT ORIGINAL — SIN MODIFICAR (ya funciona bien, según lo pedido)
+  function initSlider() {
+    const slider = document.querySelector<HTMLElement>("#slider");
+    const cards = document.querySelectorAll<HTMLElement>(".card");
+    const nextBtn = document.querySelector<HTMLButtonElement>(".next");
+    const prevBtn = document.querySelector<HTMLButtonElement>(".prev");
+
+    if (!slider || cards.length === 0) return;
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        cards.forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        card.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      });
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      slider.scrollBy({ left: 360, behavior: "smooth" });
+    });
+
+    prevBtn?.addEventListener("click", () => {
+      slider.scrollBy({ left: -360, behavior: "smooth" });
+    });
+  }
+
+  document.addEventListener("astro:page-load", initSlider);
+</script>
+
+<script>
+  // ✨ NUEVO — animaciones de scroll con GSAP + ScrollTrigger
+  // Requiere: npm install gsap
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  function initScrollAnimations() {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const section = document.querySelector<HTMLElement>(".slider-container");
+    if (!section) return;
+
+    // Limpia triggers previos (soporta navegación con View Transitions de Astro)
+    ScrollTrigger.getAll().forEach((st) => {
+      if (st.trigger && section.contains(st.trigger as Node)) st.kill();
+    });
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReducedMotion) return;
+
+    // Entrada: eyebrow -> heading -> cards en cascada
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: section,
+        start: "top 78%",
+        once: true,
+      },
+      defaults: { ease: "power3.out" },
+    });
+
+    tl.from(".slider-header .label", {
+      opacity: 0,
+      y: 16,
+      duration: 0.5,
+      clearProps: "all",
+    })
+      .from(
+        ".slider-header .heading",
+        {
+          opacity: 0,
+          y: 24,
+          duration: 0.7,
+          clearProps: "all",
+        },
+        "-=0.3"
+      )
+      .from(
+        ".card",
+        {
+          opacity: 0,
+          y: 50,
+          scale: 0.94,
+          duration: 0.7,
+          stagger: 0.12,
+          clearProps: "all",
+        },
+        "-=0.25"
+      );
+
+    // Parallax sutil en la imagen de cada tarjeta al hacer scroll
+    const mediaEls = section.querySelectorAll<HTMLElement>(".card-media");
+    mediaEls.forEach((media) => {
+      gsap.fromTo(
+        media,
+        { scale: 1.15, yPercent: -6 },
+        {
+          scale: 1,
+          yPercent: 6,
+          ease: "none",
+          scrollTrigger: {
+            trigger: media,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        }
+      );
+    });
+  }
+
+  document.addEventListener("astro:page-load", initScrollAnimations);
+</script>
+
+<style>
+  /* Solo lo estrictamente necesario que Tailwind no resuelve por defecto */
+  #slider {
+    scrollbar-width: none;
+  }
+  #slider::-webkit-scrollbar {
+    display: none;
+  }
+</style>

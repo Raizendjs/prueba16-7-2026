@@ -1,0 +1,306 @@
+---
+// Guarda este archivo junto a ServiceCard.astro en src/components/
+// npm install gsap
+import ServiceCard from './ServiceCard.astro';
+
+interface Service {
+  eyebrow: string;
+  title: string;
+  desc: string;
+  meta: string;
+  image: string;
+  href?: string; // <-- enlace a la página de detalle del servicio
+}
+
+const defaultServices: Service[] = [
+  {
+    eyebrow: 'Producción',
+    title: 'content series',
+    desc: 'Creamos series de contenido estratégico que conectan con tu audiencia y posicionan tu marca.',
+    meta: '+40 proyectos',
+    image: 'https://i.pinimg.com/736x/14/a7/da/14a7da5570b666ead572f1bc5d517ba4.jpg',
+    href: '/servicios/contentseries/',
+  },
+  {
+    eyebrow: 'Producción',
+    title: 'podcast corporativo',
+    desc: 'Producimos tu podcast corporativo de principio a fin: grabación, edición y publicación con identidad de marca.',
+    meta: 'Desde 2025',
+    image: 'https://i.pinimg.com/736x/83/5a/0b/835a0b955a527b09b3d77b94ae4e15f7.jpg',
+    href: '/servicios/podcastcorporativo/',
+  },
+  {
+    eyebrow: 'Producción',
+    title: 'transmisiones y coberturas',
+    desc: 'Marcas que respiran, no que solo aparecen.',
+    meta: '+120 piezas',
+    image: 'https://i.pinimg.com/1200x/2b/13/47/2b1347ed19070d6c201ae785571e2879.jpg',
+    href: '/servicios/transmisionescoberturas/',
+  },
+  {
+    eyebrow: 'Producción',
+    title: 'producción audiovisual',
+    desc: 'Series pensadas para el algoritmo y para la gente.',
+    meta: 'Series mensuales',
+    image: 'https://i.pinimg.com/736x/3d/16/6c/3d166cb3adbd58d600a2258a28fe5b9d.jpg',
+    href: '/servicios/produccionaudiovisual/',
+  },
+  {
+    eyebrow: 'Estrategia',
+    title: 'estrategia de comunicación',
+    desc: 'Un sistema que se reconoce sin el logo.',
+    meta: '20 marcas activas',
+    image: 'https://i.pinimg.com/736x/3b/51/c9/3b51c993abf75b4afd5f93cc6602eea6.jpg',
+    href: '/servicios/estrategiacomunicacion/',
+  },
+  {
+    eyebrow: 'Dirección',
+    title: 'marketing de contenidos',
+    desc: 'Ideas que sobreviven al botón de reportar.',
+    meta: 'Campañas 360°',
+    image: 'https://i.pinimg.com/736x/be/f3/2a/bef32aa323655ff2b4bcc002405edbb5.jpg',
+    href: '/servicios/marketingcontenidos/',
+  },
+  {
+    eyebrow: 'Estrategia',
+    title: 'dossiers estratégicos',
+    desc: 'Ideas que sobreviven al botón de reportar.',
+    meta: 'Campañas 360°',
+    image: 'https://i.pinimg.com/736x/80/cd/5c/80cd5cdb93b2e9be1251a6b06bfa3ce4.jpg',
+    href: '/servicios/dossiersestrategicos/',
+  },
+  {
+    eyebrow: 'Desarrollo',
+    title: 'Desarrollo web',
+    desc: 'Ideas que sobreviven al botón de reportar.',
+    meta: 'Campañas 360°',
+    image: 'https://i.pinimg.com/736x/d9/35/07/d9350709125588052f5eb2b0c57586a4.jpg',
+    href: '/servicios/desarrolloweb/',
+  },
+  {
+    eyebrow: 'Desarrollo',
+    title: 'desarrollo de aplicaciones',
+    desc: 'Ideas que sobreviven al botón de reportar.',
+    meta: 'Campañas 360°',
+    image: 'https://i.pinimg.com/736x/24/e6/9f/24e69f273b728dc62d8049642f306a36.jpg',
+    href: '/servicios/desarrolloaplicaciones/',
+  },
+  {
+    eyebrow: 'Posicionamiento',
+    title: 'Posicionamiento seo',
+    desc: 'Ideas que sobreviven al botón de reportar.',
+    meta: 'Campañas 360°',
+    image: 'https://i.pinimg.com/1200x/cb/d5/71/cbd571d873c810b62737f70d8bbf6cf6.jpg',
+    href: '/servicios/posicionamientoseo/',
+  },
+];
+
+interface Props {
+  services?: Service[];
+  eyebrowLabel?: string;
+  heading?: string;
+  subheading?: string;
+  initialCount?: number;
+}
+
+const {
+  services = defaultServices,
+  eyebrowLabel,
+  heading = 'Lo que hacemos',
+  subheading = 'Producción, sonido y estrategia para marcas que no quieren pasar desapercibidas.',
+  initialCount = 3,
+} = Astro.props;
+
+const mainServices = services.slice(0, initialCount);
+const moreServices = services.slice(initialCount);
+const total = services.length.toString().padStart(2, '0');
+const eyebrow = eyebrowLabel ?? `Nuestros servicios · 01–${total}`;
+---
+
+<section class="services-block relative w-full" id="servicios">
+  <div class="max-w-10/12 mx-auto px-6 md:px-10 lg:px-16 py-20 md:py-28">
+
+    <div class="mb-14 md:mb-20">
+      <p class="js-eyebrow font-body text-xs md:text-sm dark:text-white font-medium text-[#6E4B54] tracking-[0.18em] mb-4 opacity-0">
+        {eyebrow}
+      </p>
+      <h2 class="js-heading font-display text-[#0B0B0C] dark:text-white text-[13vw] leading-[0.85] md:text-[7.5vw] lg:text-[6.5rem] uppercase opacity-0">
+        {heading}
+      </h2>
+      <p class="js-sub font-body text-[#0B0B0C]/70  dark:text-white max-w-md mt-6 text-base md:text-lg opacity-0">
+        {subheading}
+      </p>
+    </div>
+
+    <div class="js-grid-main grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+      {mainServices.map((s, i) => (
+        <ServiceCard index={i + 1} service={s} />
+      ))}
+    </div>
+
+    {moreServices.length > 0 && (
+      <>
+        <div class="js-more-wrap overflow-hidden h-0 opacity-0">
+          <div class="js-grid-more grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 mt-5 md:mt-6">
+            {moreServices.map((s, i) => (
+              <ServiceCard index={initialCount + i + 1} service={s} />
+            ))}
+          </div>
+        </div>
+
+        <div class="flex justify-center mt-14 md:mt-16">
+          <button
+            type="button"
+            class="js-more-toggle font-body flex items-center gap-3 border dark:border-white border-[#0B0B0C] text-[#0B0B0C] px-7 py-3.5 rounded-full text-sm md:text-base font-medium transition-colors duration-300 hover:bg-[#0B0B0C] hover:text-[#F5EFE4]"
+          >
+            <span class="js-more-label dark:text-white">Ver más servicios</span>
+            <svg class="js-more-chev dark:text-white transition-transform duration-500" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      </>
+    )}
+
+  </div>
+</section>
+
+<style>
+  .font-display {
+    font-family: 'Anton', sans-serif;
+  }
+  .font-body {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initServicesBlocks() {
+    document.querySelectorAll<HTMLElement>('.services-block').forEach((root) => {
+      // Evita re-inicializar el mismo root dos veces si el evento se disparara de más
+      if (root.dataset.gsapInit === 'true') return;
+      root.dataset.gsapInit = 'true';
+
+      const eyebrowEl = root.querySelector('.js-eyebrow');
+      const headingEl = root.querySelector('.js-heading');
+      const subEl = root.querySelector('.js-sub');
+      const gridMain = root.querySelector('.js-grid-main');
+      const moreWrap = root.querySelector<HTMLElement>('.js-more-wrap');
+      const gridMore = root.querySelector('.js-grid-more');
+      const moreBtn = root.querySelector<HTMLButtonElement>('.js-more-toggle');
+      const moreLabel = root.querySelector('.js-more-label');
+      const moreChev = root.querySelector('.js-more-chev');
+
+      const ctx = gsap.context(() => {
+        gsap.timeline({ defaults: { ease: 'power3.out' } })
+          .to(eyebrowEl, { opacity: 1, y: 0, duration: 0.6 }, 0.1)
+          .from(eyebrowEl, { y: 16 }, 0.1)
+          .to(headingEl, { opacity: 1, duration: 0.8 }, 0.25)
+          .from(headingEl, { y: 40 }, 0.25)
+          .to(subEl, { opacity: 1, duration: 0.7 }, 0.5)
+          .from(subEl, { y: 20 }, 0.5);
+
+        function wireCard(card: Element) {
+          const img = card.querySelector('.card-parallax img');
+          const parallax = card.querySelector('.card-parallax');
+          if (!img || !parallax) return;
+
+          gsap.to(parallax, {
+            yPercent: 12,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.6,
+            },
+          });
+
+          card.addEventListener('mouseenter', () => {
+            gsap.to(img, { scale: 1.14, duration: 0.9, ease: 'power3.out' });
+          });
+          card.addEventListener('mouseleave', () => {
+            gsap.to(img, { scale: 1, duration: 0.7, ease: 'power3.out' });
+          });
+        }
+        root.querySelectorAll('.service-card').forEach(wireCard);
+
+        if (gridMain) {
+          gsap.from(gridMain.querySelectorAll('.service-card'), {
+            opacity: 0,
+            y: 70,
+            duration: 1,
+            stagger: 0.14,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: gridMain, start: 'top 82%' },
+          });
+        }
+
+        if (moreBtn && moreWrap && gridMore) {
+          let expanded = false;
+
+          moreBtn.addEventListener('click', () => {
+            if (!expanded) {
+              expanded = true;
+              if (moreLabel) moreLabel.textContent = 'Ver menos';
+              gsap.to(moreChev, { rotate: 180, duration: 0.45 });
+
+              gsap.set(moreWrap, { height: 'auto', opacity: 1 });
+              const fullHeight = moreWrap.offsetHeight;
+
+              gsap.fromTo(
+                moreWrap,
+                { height: 0, opacity: 0 },
+                {
+                  height: fullHeight,
+                  opacity: 1,
+                  duration: 0.8,
+                  ease: 'power3.out',
+                  onComplete: () => {
+                    gsap.set(moreWrap, { height: 'auto' });
+                    ScrollTrigger.refresh();
+                    gridMore.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  },
+                }
+              );
+
+              gsap.fromTo(
+                gridMore.querySelectorAll('.service-card'),
+                { opacity: 0, y: 50 },
+                { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, delay: 0.15, ease: 'power3.out' }
+              );
+            } else {
+              expanded = false;
+              if (moreLabel) moreLabel.textContent = 'Ver más servicios';
+              gsap.to(moreChev, { rotate: 0, duration: 0.45 });
+              gsap.to(moreWrap, { height: 0, opacity: 0, duration: 0.6, ease: 'power2.inOut' });
+            }
+          });
+        }
+      }, root);
+
+      // Guardamos el contexto en el propio nodo para poder revertirlo antes del próximo swap
+      (root as any)._gsapCtx = ctx;
+    });
+  }
+
+  function cleanupServicesBlocks() {
+    document.querySelectorAll<HTMLElement>('.services-block').forEach((root) => {
+      const ctx = (root as any)._gsapCtx;
+      if (ctx) ctx.revert(); // mata tweens, ScrollTriggers y listeners de ese root
+      delete root.dataset.gsapInit;
+      delete (root as any)._gsapCtx;
+    });
+  }
+
+  // Se ejecuta en el load inicial Y después de cada navegación con View Transitions
+  document.addEventListener('astro:page-load', initServicesBlocks);
+
+  // Limpieza justo antes de que Astro reemplace el DOM (evita ScrollTriggers zombies)
+  document.addEventListener('astro:before-swap', cleanupServicesBlocks);
+</script>

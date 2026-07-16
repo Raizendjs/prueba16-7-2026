@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import Headerservicios from "../../components/Headerservicios.astro"
+import Quehacemos from "../../components/Quehacemos.astro"
+import Servicios from "../../components/Servicios.astro"
+import CtaFinal from "../../components/CtaFinal.astro"
+---
+
+
+
+<BaseLayout title="Content Series" description="Creamos series de contenido estratégico que conectan con tu audiencia y posicionan tu marca.">
+    
+    <Headerservicios titulo="content series" span="series" ruta="Content series" url="/servicios/contentseries/"
+    img="https://i.pinimg.com/736x/9d/6c/cf/9d6ccf9d52f7c6163995c66ec5d46791.jpg"
+    descripcion="Series de contenido estratégico que convierten espectadores en audiencia recurrente." /> 
+    
+    <Quehacemos 
+    descripcion="Todo lo necesario para lanzar tu podcast corporativo"
+    text1="Análisis y planificación"
+    descripcion1="Estudiamos tus necesidades, definimos los objetivos del proyecto y diseñamos la arquitectura funcional de la aplicación antes de iniciar el desarrollo."
+    text2="Diseño UX/UI"
+    descripcion2="Creamos interfaces modernas, intuitivas y centradas en el usuario, garantizando una experiencia fluida tanto en dispositivos móviles como en tablets."
+    text3="Desarrollo multiplataforma"
+    descripcion3="Construimos aplicaciones para Android, iOS y plataformas híbridas utilizando tecnologías modernas que permiten un alto rendimiento y una única base de código."
+    text4="Integración y mantenimiento"
+    descripcion4="Conectamos la aplicación con APIs, bases de datos y servicios externos, además de brindar soporte, mantenimiento y mejoras continuas después del lanzamiento."
+     />
+
+    <Servicios
+    descripcion="Cómo lo hacemos "
+    
+    text1="Descubrimiento"
+    desc1="Definimos audiencia, objetivo y ángulo narrativo de la serie."
+    
+    text2="Guion"
+    desc2="Definimos audiencia, objetivo y ángulo narrativo de la serie."
+
+    
+    text3="Producción"
+    desc3="Definimos audiencia, objetivo y ángulo narrativo de la serie."
+
+    
+    text4="Distribución"
+    desc4="Definimos audiencia, objetivo y ángulo narrativo de la serie."
+
+    />
+
+  <CtaFinal 
+  text="¿TIENES UNA SERIE EN MENTE?"
+  descripcion="Cuéntanos de qué se trata y armamos la propuesta de temporada."
+  />
+
+</BaseLayout>
